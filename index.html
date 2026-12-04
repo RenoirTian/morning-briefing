@@ -1,0 +1,404 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morning Briefing - 2026-12-04</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #0a0e17;
+    color: #c9d1d9;
+    min-height: 100vh;
+    padding: 20px;
+}
+.container { max-width: 960px; margin: 0 auto; }
+
+.header {
+    text-align: center;
+    padding: 32px 20px 24px;
+    background: linear-gradient(135deg, #0d1525 0%, #111b2e 50%, #0d1525 100%);
+    border: 1px solid #1e2d45;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+}
+.header::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, #00d4ff, #7b61ff, #00d4ff, transparent);
+}
+.header h1 {
+    font-size: 28px; font-weight: 700;
+    background: linear-gradient(135deg, #00d4ff, #7b61ff);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 4px;
+}
+.header .date { font-size: 14px; color: #5a6a85; letter-spacing: 1px; }
+.header .time { font-size: 12px; color: #3d4f6b; margin-top: 4px; }
+
+.section {
+    background: #0d1525;
+    border: 1px solid #1e2d45;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    transition: border-color 0.3s;
+}
+.section:hover { border-color: #2a3f5f; }
+.section-title {
+    font-size: 16px; font-weight: 600; color: #00d4ff;
+    margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+}
+.section-title .icon { font-size: 18px; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.stat-card {
+    background: #111b2e; border: 1px solid #1e2d45; border-radius: 10px;
+    padding: 14px 16px; text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+}
+.stat-card:hover { transform: translateY(-2px); border-color: #2a3f5f; }
+.stat-card .label { font-size: 12px; color: #5a6a85; margin-bottom: 6px; letter-spacing: 0.5px; }
+.stat-card .value { font-size: 22px; font-weight: 700; color: #e6edf3; font-variant-numeric: tabular-nums; }
+.stat-card .change { font-size: 13px; margin-top: 4px; font-weight: 600; }
+.stat-card .sub { font-size: 11px; color: #5a6a85; margin-top: 2px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; padding: 10px 12px; color: #5a6a85; font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #1e2d45; }
+td { padding: 10px 12px; border-bottom: 1px solid #111b2e; font-variant-numeric: tabular-nums; }
+tr:hover td { background: #111b2e; }
+
+.up { color: #00d4aa; }
+.down { color: #ff4d6a; }
+
+.news-list { list-style: none; }
+.news-list li {
+    padding: 10px 0; border-bottom: 1px solid #111b2e;
+    font-size: 14px; line-height: 1.5; display: flex; gap: 10px; align-items: baseline;
+}
+.news-list li:last-child { border-bottom: none; }
+.news-list .tag {
+    display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 4px;
+    font-weight: 600; letter-spacing: 0.5px; flex-shrink: 0;
+}
+.tag-sina { background: #1a2a3d; color: #00d4ff; }
+.tag-ithome { background: #2d1a1a; color: #ff6b6b; }
+
+.news-list a {
+    color: #c9d1d9; text-decoration: none; transition: color 0.2s;
+}
+.news-list a:hover { color: #00d4ff; text-decoration: underline; }
+
+.footer { text-align: center; padding: 16px; color: #3d4f6b; font-size: 11px; margin-top: 16px; }
+
+.live-dot {
+    display: inline-block; width: 8px; height: 8px; background: #00d4aa;
+    border-radius: 50%; animation: pulse 2s infinite; margin-right: 4px;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+@media (max-width: 600px) {
+    body { padding: 12px; }
+    .header { padding: 20px 16px; }
+    .header h1 { font-size: 22px; }
+    .section { padding: 14px 16px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    table { font-size: 12px; }
+    th, td { padding: 8px 6px; }
+}
+</style>
+</head><body><div class="container">
+<div class="header">
+<h1><span class="live-dot"></span>Morning Briefing</h1>
+<div class="date">2026-12-04 Fri (五)</div>
+<div class="time">Generated 12:33:30 HKT</div>
+</div>
+<div class="section">
+<div class="section-title"><span class="icon">&#x1f4c8;</span>A-Share Indices</div>
+<div class="stats-grid">
+<div class="stat-card"><div class="label">上证指数</div>
+<div class="value">3685.62</div>
+<div class="change up">+0.59%</div>
+<div class="sub">H 3685.62 / L 3607.62</div>
+</div>
+<div class="stat-card"><div class="label">深证成指</div>
+<div class="value">11090.49</div>
+<div class="change up">+0.50%</div>
+<div class="sub">H 11147.61 / L 10701.06</div>
+</div>
+<div class="stat-card"><div class="label">创业板指</div>
+<div class="value">2483.87</div>
+<div class="change up">+0.79%</div>
+<div class="sub">H 2502.82 / L 2354.09</div>
+</div>
+<div class="stat-card"><div class="label">科创50</div>
+<div class="value">1408.16</div>
+<div class="change up">+1.80%</div>
+<div class="sub">H 1416.28 / L 1356.61</div>
+</div>
+<div class="stat-card"><div class="label">沪深300</div>
+<div class="value">4085.97</div>
+<div class="change up">+0.64%</div>
+<div class="sub">H 4085.97 / L 3992.69</div>
+</div>
+</div></div>
+<div class="section">
+<div class="section-title"><span class="icon">&#x1f1fa;&#x1f1f8;</span>US Indices</div>
+<div class="stats-grid">
+<div class="stat-card"><div class="label">道琼斯</div>
+<div class="value">51156.87</div>
+<div class="change down">-100.45 (-0.20%)</div>
+</div>
+<div class="stat-card"><div class="label">纳斯达克</div>
+<div class="value">24773.02</div>
+<div class="change up">+84.01 (+0.34%)</div>
+</div>
+<div class="stat-card"><div class="label">标普500</div>
+<div class="value">7405.98</div>
+<div class="change up">+4.72 (+0.06%)</div>
+</div>
+</div></div>
+<div class="section">
+<div class="section-title"><span class="icon">&#x26a1;</span>Market Movers</div>
+<div style="margin-bottom:20px">
+<div style="font-size:14px;color:#00d4aa;margin-bottom:10px;font-weight:600">&#x1f680; Top Gainers</div>
+<table><thead><tr><th>Code</th><th>Name</th><th>Price</th><th>Change</th></tr></thead><tbody>
+<tr><td>sh688709</td><td>成都华微</td><td>25.240</td><td class="up">+20.02%</td></tr>
+<tr><td>sh688489</td><td>三未信安</td><td>49.610</td><td class="up">+20.00%</td></tr>
+<tr><td>sh688656</td><td>浩欧博</td><td>121.480</td><td class="up">+20.00%</td></tr>
+<tr><td>sz300366</td><td>创意信息</td><td>8.280</td><td class="up">+20.00%</td></tr>
+<tr><td>sh688081</td><td>兴图新科</td><td>25.220</td><td class="up">+19.98%</td></tr>
+</tbody></table></div>
+<div>
+<div style="font-size:14px;color:#ff4d6a;margin-bottom:10px;font-weight:600">&#x1f4c9; Top Losers</div>
+<table><thead><tr><th>Code</th><th>Name</th><th>Price</th><th>Change</th></tr></thead><tbody>
+<tr><td>sz300044</td><td>*ST赛为</td><td>1.640</td><td class="down">-18.41%</td></tr>
+<tr><td>sh688268</td><td>华特气体</td><td>97.880</td><td class="down">-17.77%</td></tr>
+<tr><td>sz300530</td><td>领湃科技</td><td>22.610</td><td class="down">-15.95%</td></tr>
+<tr><td>sh688146</td><td>中船特气</td><td>151.740</td><td class="down">-15.59%</td></tr>
+<tr><td>sh688603</td><td>天承科技</td><td>72.200</td><td class="down">-15.06%</td></tr>
+</tbody></table></div>
+</div>
+<div class="section">
+<div class="section-title"><span class="icon">&#x1f195;</span>New Stocks / IPO</div>
+<table><thead><tr><th>Code</th><th>Name</th><th>Price</th><th>Change</th><th>Open</th></tr></thead><tbody>
+<tr><td>sh688845</td><td>C傲拓</td><td>70.750</td><td class="up">+3.86%</td><td>67.000</td></tr>
+<tr><td>sz301717</td><td>超纯应材</td><td>303.200</td><td class="up">+1.92%</td><td>304.200</td></tr>
+<tr><td>sh688825</td><td>长鑫科技</td><td>39.300</td><td class="up">+0.51%</td><td>40.300</td></tr>
+<tr><td>sh688820</td><td>盛合晶微</td><td>149.120</td><td class="down">-0.37%</td><td>155.000</td></tr>
+<tr><td>bj920055</td><td>隆源股份</td><td>25.020</td><td class="down">-1.22%</td><td>25.490</td></tr>
+<tr><td>bj920309</td><td>菊乐股份</td><td>34.000</td><td class="down">-1.36%</td><td>34.510</td></tr>
+</tbody></table></div>
+<div class="section">
+<div class="section-title"><span class="icon">&#x1f4f0;</span>Finance Headlines</div>
+<ul class="news-list">
+<li><span class="tag tag-sina">Sina</span><a href="https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkayqiu2190322.shtml" target="_blank" rel="noopener">摩根士丹利发布2027年美国汽车行业展望：上调福特、伟世通及Rivian评级</a></li>
+<li><span class="tag tag-sina">Sina</span><a href="https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkayqiu2188277.shtml" target="_blank" rel="noopener">报道：汇丰要求技术部门集中精力提升网络安全韧性</a></li>
+<li><span class="tag tag-sina">Sina</span><a href="https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkayqis5468552.shtml" target="_blank" rel="noopener">德银集体下调欧洲八家半导体企业目标价：AI投资热潮降温，行业将进入消化期</a></li>
+<li><span class="tag tag-sina">Sina</span><a href="https://finance.sina.com.cn/stock/zqgd/2026-12-04/doc-inkayqiu2183251.shtml" target="_blank" rel="noopener">今夜！美伊局势，突传大消息！黄金、白银、油价，集体下挫</a></li>
+<li><span class="tag tag-sina">Sina</span><a href="https://finance.sina.com.cn/money/bank/bank_hydt/2026-12-04/doc-inkayqim5146554.shtml" target="_blank" rel="noopener">联合国全球契约组织刘萌：中国企业出海要主动管理ESG风险、赢得长期信任</a></li>
+<li><span class="tag tag-sina">Sina</span><a href="https://finance.sina.com.cn/stock/usstock/c/2026-12-04/doc-inkayqiq8685380.shtml" target="_blank" rel="noopener">新云概念股与芯片股大跌，OpenAI第四季度营收不及预期</a></li>
+<li><span class="tag tag-sina">Sina</span><a href="https://finance.sina.com.cn/roll/2026-12-04/doc-inkayqiu2179049.shtml" target="_blank" rel="noopener">贵州绿色产业技术研究院特聘金融专家赵世磊：AI金融时代，胜负关键在于数据要素治理能力</a></li>
+<li><span class="tag tag-sina">Sina</span><a href="https://finance.sina.com.cn/money/insurance/bxdt/2026-12-04/doc-inkayqim5155882.shtml" target="_blank" rel="noopener">从创新型产品规模骤降38.93%，看保险资管的“资产荒”与换挡路</a></li>
+</ul></div>
+<div class="section">
+<div class="section-title"><span class="icon">&#x1f4bb;</span>Tech News</div>
+<ul class="news-list">
+<li><span class="tag tag-ithome">ITHome</span><a href="https://www.ithome.com/1/037/270.htm" target="_blank" rel="noopener">Counterpoint：长江存储 NAND 闪存比特出货量位居第三，同比增长约 50%</a></li>
+<li><span class="tag tag-ithome">ITHome</span><a href="https://www.ithome.com/1/037/268.htm" target="_blank" rel="noopener">美国多家银行被曝隐私泄露：有人尚未走完开户流程，个人信息就已被发给 Reddit 和 X 广告平台</a></li>
+<li><span class="tag tag-ithome">ITHome</span><a href="https://www.ithome.com/1/037/267.htm" target="_blank" rel="noopener">安克推出睡眠耳机 Sleep 4：AI 动态掩鼾、侧睡不压耳，首发补贴价 1299 元</a></li>
+<li><span class="tag tag-ithome">ITHome</span><a href="https://www.ithome.com/1/037/265.htm" target="_blank" rel="noopener">台积电代工价格涨超 5 倍：英伟达 RTX 5050 芯片成本估算约 39 美元，远超 GTX 1080 Ti</a></li>
+<li><span class="tag tag-ithome">ITHome</span><a href="https://www.ithome.com/1/037/264.htm" target="_blank" rel="noopener">深蓝航天雷霆 RS 发动机单机累计热试车突破 1300 秒，达真实飞行时长 7 倍</a></li>
+<li><span class="tag tag-ithome">ITHome</span><a href="https://www.ithome.com/1/037/262.htm" target="_blank" rel="noopener">940 → 398 元：洒拖 LITE2 擦窗机器人新低，冬季可用不伤玻璃胶条</a></li>
+</ul></div>
+<button class="refresh-btn" id="refreshBtn" title="Refresh data"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg></button>
+<div class="toast" id="toast"></div>
+<script>(function() {
+    var btn = document.getElementById("refreshBtn");
+    var toast = document.getElementById("toast");
+    var tt = null;
+    function st(msg, type) {
+        toast.textContent = msg;
+        toast.className = "toast " + (type || "") + " show";
+        if (tt) clearTimeout(tt);
+        tt = setTimeout(function() { toast.className = "toast"; }, 2500);
+    }
+    function fn(n, d) { d = d || 2; return (typeof n === "number") ? n.toFixed(d) : String(n); }
+    function fc(v, pct) {
+        var n = parseFloat(v);
+        if (isNaN(n)) return String(v);
+        var s = n > 0 ? "+" : "";
+        return s + (pct !== false ? n.toFixed(2) + "%" : n.toFixed(2));
+    }
+    function cc(v) { var n = parseFloat(v); return isNaN(n) ? "" : n > 0 ? "up" : n < 0 ? "down" : ""; }
+
+    async function fetchAIndices() {
+        var codes = {"sh000001":"SH","sz399001":"SZ","sz399006":"CYB","sh000688":"KC50","sh000300":"HS300"};
+        var r = await fetch("https://hq.sinajs.cn/list=" + Object.keys(codes).join(","), {headers:{"Referer":"https://finance.sina.com.cn/"}});
+        var t = await r.text(), res = [];
+        for (var c in codes) {
+            var re = new RegExp('var hq_str_' + c + '="([^"]+)"');
+            var m = t.match(re);
+            if (!m) continue;
+            var p = m[1].split(",");
+            if (p.length < 6) continue;
+            var pr = parseFloat(p[1]) || 0, pv = parseFloat(p[2]) || 0;
+            res.push({name:p[0], price:pr, change:pr-pv, changePct:pv?(pr-pv)/pv*100:0, high:parseFloat(p[4])||0, low:parseFloat(p[5])||0});
+        }
+        return res;
+    }
+    async function fetchUSIndices() {
+        var codes = {"gb_dji":"DJI","gb_ixic":"IXIC","gb_inx":"SPX"};
+        var r = await fetch("https://hq.sinajs.cn/list=" + Object.keys(codes).join(","), {headers:{"Referer":"https://finance.sina.com.cn/"}});
+        var t = await r.text(), res = [];
+        for (var c in codes) {
+            var re = new RegExp('var hq_str_' + c + '="([^"]+)"');
+            var m = t.match(re);
+            if (!m) continue;
+            var p = m[1].split(",");
+            if (p.length < 5) continue;
+            res.push({name:p[0], price:parseFloat(p[1])||0, change:parseFloat(p[4])||0, changePct:parseFloat(p[2])||0});
+        }
+        return res;
+    }
+    async function fetchMovers(asc, cnt) {
+        var r = await fetch("https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?page=1&num="+(cnt+5)+"&sort=changepercent&asc="+(asc?"1":"0")+"&node=hs_a");
+        var d = await r.json(), res = [];
+        for (var i = 0; i < d.length && res.length < cnt; i++) {
+            var pct = parseFloat(d[i].changepercent) || 0;
+            if (!asc && pct <= 0) continue;
+            if (asc && pct >= 0) continue;
+            res.push({code:d[i].symbol, name:d[i].name, price:d[i].trade||d[i].price, changePct:pct});
+        }
+        return res;
+    }
+    async function fetchFinanceNews() {
+        var r = await fetch("https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2509&k=&num=8&page=1&_="+Date.now(), {headers:{"Referer":"https://finance.sina.com.cn/"}});
+        var d = await r.json(), items = [];
+        var ls = d.result && d.result.data ? d.result.data : [];
+        for (var i = 0; i < ls.length && i < 8; i++) {
+            var t = (ls[i].title || "").trim();
+            if (t) items.push({title:t, url:ls[i].url||"", source:"Sina"});
+        }
+        return items;
+    }
+    async function fetchTechNews() {
+        var r = await fetch("https://api.ithome.com/json/newslist/news?page=1");
+        var d = await r.json(), items = [];
+        var adw = ["清仓","元官方","到手","仅售","秒杀","立减","大促","神价"];
+        var ls = d.newslist || [];
+        for (var i = 0; i < ls.length && items.length < 6; i++) {
+            var t = ls[i].title || "";
+            if (adw.some(function(w){ return t.indexOf(w)>=0; })) continue;
+            var au = ls[i].url || "";
+            if (au.indexOf("lapin") >= 0) continue;
+            var url = "", nid = String(ls[i].newsid||"");
+            if (au && au.charAt(0) === "/") url = "https://www.ithome.com" + au;
+            else if (nid.length >= 6) url = "https://www.ithome.com/0/" + nid.substring(0,3) + "/" + nid.substring(3) + ".htm";
+            if (t) items.push({title:t, url:url, source:"ITHome"});
+        }
+        return items;
+    }
+    function updateAIndices(d) {
+        var g = document.querySelector(".section:nth-of-type(1) .stats-grid");
+        if (!g || !d.length) return;
+        var h = "";
+        for (var i = 0; i < d.length; i++) {
+            var x = d[i], cl = cc(x.changePct);
+            h += '<div class="stat-card"><div class="label">'+x.name+'</div><div class="value">'+fn(x.price)+'</div><div class="change '+cl+'">'+fc(x.changePct)+'</div>';
+            if (x.high) h += '<div class="sub">H '+fn(x.high)+' / L '+fn(x.low)+'</div>';
+            h += '</div>';
+        }
+        g.innerHTML = h;
+    }
+    function updateUSIndices(d) {
+        var g = document.querySelector(".section:nth-of-type(2) .stats-grid");
+        if (!g || !d.length) return;
+        var h = "";
+        for (var i = 0; i < d.length; i++) {
+            var x = d[i], cl = cc(x.changePct);
+            h += '<div class="stat-card"><div class="label">'+x.name+'</div><div class="value">'+fn(x.price)+'</div><div class="change '+cl+'">'+fc(x.change,false)+' ('+fc(x.changePct)+')</div></div>';
+        }
+        g.innerHTML = h;
+    }
+    function updateMovers(ga, lo) {
+        var tbs = document.querySelectorAll(".section:nth-of-type(3) table");
+        if (ga && ga.length && tbs.length >= 1) {
+            var h = "";
+            for (var i = 0; i < ga.length; i++) {
+                var s = ga[i];
+                h += '<tr><td>'+s.code+'</td><td>'+s.name+'</td><td>'+fn(s.price)+'</td><td class="up">'+fc(s.changePct)+'</td></tr>';
+            }
+            tbs[0].querySelector("tbody").innerHTML = h;
+        }
+        if (lo && lo.length && tbs.length >= 2) {
+            var h = "";
+            for (var i = 0; i < lo.length; i++) {
+                var s = lo[i];
+                h += '<tr><td>'+s.code+'</td><td>'+s.name+'</td><td>'+fn(s.price)+'</td><td class="down">'+fc(s.changePct)+'</td></tr>';
+            }
+            tbs[1].querySelector("tbody").innerHTML = h;
+        }
+    }
+    function updateNews(fin, tec) {
+        var ls = document.querySelectorAll(".news-list");
+        if (fin && fin.length && ls.length >= 1) {
+            var h = "";
+            for (var i = 0; i < fin.length; i++) {
+                var it = fin[i];
+                var ti = it.url ? '<a href="'+it.url+'" target="_blank" rel="noopener">'+it.title+'</a>' : it.title;
+                h += '<li><span class="tag tag-sina">'+it.source+'</span>'+ti+'</li>';
+            }
+            ls[0].innerHTML = h;
+        }
+        if (tec && tec.length && ls.length >= 2) {
+            var h = "";
+            for (var i = 0; i < tec.length; i++) {
+                var it = tec[i];
+                var ti = it.url ? '<a href="'+it.url+'" target="_blank" rel="noopener">'+it.title+'</a>' : it.title;
+                h += '<li><span class="tag tag-ithome">'+it.source+'</span>'+ti+'</li>';
+            }
+            ls[1].innerHTML = h;
+        }
+    }
+    function updateNewStocks() {
+        fetch("https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?page=1&num=10&sort=changepercent&asc=0&node=new_stock")
+            .then(function(r) { return r.json(); })
+            .then(function(d) {
+                var tb = document.querySelector(".section:nth-of-type(4) table tbody");
+                if (!tb || !d.length) return;
+                var h = "";
+                for (var i = 0; i < Math.min(6, d.length); i++) {
+                    var s = d[i], cl = cc(s.changepercent);
+                    h += '<tr><td>'+s.symbol+'</td><td>'+s.name+'</td><td>'+fn(s.trade)+'</td><td class="'+cl+'">'+fc(s.changepercent)+'</td><td>'+fn(s.open)+'</td></tr>';
+                }
+                tb.innerHTML = h;
+            });
+    }
+    function updateTime() {
+        var now = new Date();
+        var el = document.querySelector(".header .time");
+        if (el) el.textContent = "Refreshed " + now.toTimeString().substring(0,8) + " HKT";
+    }
+
+    btn.addEventListener("click", async function() {
+        btn.classList.add("spinning");
+        btn.classList.remove("success", "error");
+        var ok = 0, total = 5;
+        try { var a = await fetchAIndices(); updateAIndices(a); ok++; } catch(e) { console.log(e); }
+        try { var u = await fetchUSIndices(); updateUSIndices(u); ok++; } catch(e) { console.log(e); }
+        try { var g = await fetchMovers(false,5); var l = await fetchMovers(true,5); updateMovers(g,l); ok++; } catch(e) { console.log(e); }
+        try { var fn = await fetchFinanceNews(); var tn = await fetchTechNews(); updateNews(fn,tn); ok++; } catch(e) { console.log(e); }
+        try { updateNewStocks(); ok++; } catch(e) { console.log(e); }
+        updateTime();
+        btn.classList.remove("spinning");
+        if (ok >= 4) { btn.classList.add("success"); st("Refreshed ("+ok+"/"+total+")", "ok"); }
+        else if (ok >= 2) { st("Partial ("+ok+"/"+total+")", "ok"); }
+        else { btn.classList.add("error"); st("Network error, retry", "err"); }
+        setTimeout(function() { btn.classList.remove("success","error"); }, 3000);
+    });
+})();</script>
+<div class="footer">Auto-generated by Morning Briefing &middot; For reference only &middot; Not investment advice</div>
+</div></body></html>
